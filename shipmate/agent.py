@@ -23,7 +23,7 @@ INVOICE_RE = re.compile(
     r"due\s+(?P<due>\d{4}-\d{2}-\d{2})",
     re.IGNORECASE,
 )
-ID_RE = re.compile(r"\b(?:for\s+|invoice\s+)([A-Za-z][A-Za-z0-9_-]{1,30})\b", re.I)
+ID_RE = re.compile(r"\b(?:for\s+|invoice\s+|mark\s+)([A-Za-z][A-Za-z0-9_-]{1,30})\b", re.I)
 
 
 def text_message(text: str, end_session: bool = False) -> ChatMessage:
