@@ -33,9 +33,10 @@ def handle_request(raw: str) -> str:
             return "Your invoices:\n" + "\n".join(f"- {r['invoice_id']} · {r['client']} · {money(r)} · due {r['due_date']} · {r['status']}" for r in rows) if rows else "Your invoice ledger is empty. Try: Track invoice INV-104 for Acme, 850 USD, due 2026-12-22."
         if "mark" in lower and "paid" in lower:
             ids = ID_RE.findall(message); invoice_id = ids[-1] if ids else ""
-            row = ledger.mark_paid(invoice_id) if invoice_id else None
-            if not row: return "I couldn't find that invoice. Give me its exact invoice ID, e.g. INV-104."
-            if row["status"] == "paid": return f"{row['invoice_id']} is already marked paid in your ledger."
+            existing = ledger.get_invoice(invoice_id) if invoice_id else None
+            if not existing: return "I couldn't find that invoice. Give me its exact invoice ID, e.g. INV-104."
+            if existing["status"] == "paid": return f"{existing['invoice_id']} is already marked paid in your ledger."
+            row = ledger.mark_paid(invoice_id)
             return f"Marked {row['invoice_id']} as paid in your local ledger. I did not initiate or verify a bank transfer."
         if "draft" in lower and ("reminder" in lower or "follow" in lower):
             ids = ID_RE.findall(message); invoice_id = ids[-1] if ids else ""
