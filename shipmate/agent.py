@@ -1,6 +1,6 @@
 """Agent Chat Protocol invoice follow-up agent for freelancers and small teams."""
 from __future__ import annotations
-import os, re
+import os, re, sqlite3
 from datetime import datetime, timezone
 from uuid import uuid4
 from uagents import Agent, Context, Protocol
@@ -50,6 +50,8 @@ def handle_request(raw: str) -> str:
                 "'Show my invoices', 'Show overdue invoices', 'Draft a reminder for INV-104', or 'Mark INV-104 paid'.")
     except ValueError as exc:
         return f"I couldn't complete that request: {exc}"
+    except sqlite3.IntegrityError:
+        return "That invoice ID already exists. Use a unique ID or list your invoices first."
     except Exception as exc:
         return f"That operation could not be completed ({type(exc).__name__}). Check the invoice details and try again."
 
