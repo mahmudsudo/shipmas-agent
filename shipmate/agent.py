@@ -61,7 +61,7 @@ seed_phrase = os.getenv("AGENT_SEED_PHRASE")
 if public_url and not seed_phrase:
     raise RuntimeError("Set AGENT_SEED_PHRASE as a private Render environment secret before public deployment.")
 endpoint = [f"{public_url.rstrip('/')}/submit"] if public_url else [f"http://127.0.0.1:{port}/submit"]
-agent = Agent(name="shipmate-invoice-agent", seed=seed_phrase or "shipmate-local-development-only", port=port, endpoint=endpoint)
+agent = Agent(name="shipmate-invoice-agent", seed=seed_phrase or "shipmate-local-development-only", port=port, endpoint=endpoint, mailbox=True, publish_agent_details=True)
 chat = Protocol(spec=chat_protocol_spec)
 
 @chat.on_message(ChatMessage)
