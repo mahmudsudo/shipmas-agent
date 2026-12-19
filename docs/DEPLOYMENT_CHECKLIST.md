@@ -12,10 +12,11 @@
 ## Agentverse and ASI:One
 
 1. Open the Agentverse developer dashboard and register/publish the deployed uAgent.
-2. Ensure its published manifest advertises the Agent Chat Protocol.
-3. Set the agent category to Innovation Lab.
-4. Add discovery terms: invoice follow-up, freelancer finance, accounts receivable, overdue invoices, payment reminders, small business.
-5. Search for Shipmate in ASI:One and run the workflow below.
+2. Open the running agent's Inspector, choose Connect, and enable the Agentverse Mailbox. The agent is configured with mailbox=True and publish_agent_details=True for ASI:One compatibility.
+3. Ensure its published manifest advertises the Agent Chat Protocol.
+4. Set the agent category to Innovation Lab.
+5. Add discovery terms: invoice follow-up, freelancer finance, accounts receivable, overdue invoices, payment reminders, small business.
+6. Search for Shipmate in ASI:One and run the workflow below.
 
 ## Acceptance test inside ASI:One
 
