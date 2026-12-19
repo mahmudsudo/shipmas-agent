@@ -19,7 +19,8 @@ Python 3.11+, uAgents, Agent Chat Protocol, SQLite and pytest.
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
+export AGENT_SEED_PHRASE="replace-with-a-private-random-seed"
+export SHIPMATE_DB=./data/shipmate.sqlite3
 python -m shipmate.agent
 ```
 Set AGENT_SEED_PHRASE to a private seed before public deployment. Never commit the seed. Set SHIPMATE_DB to a persistent disk path.
