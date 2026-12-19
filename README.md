@@ -1,37 +1,38 @@
-# Shipmate — the invoice follow-up agent
+# Shipmate — an invoice follow-up agent that gets hired
 
-Shipmate helps independent professionals and small teams keep client invoices from slipping through the cracks. Talk to it in ASI:One: record an invoice, review what is due, see overdue items, and generate a context-aware follow-up message. It stores invoice records in SQLite and performs deterministic date/amount calculations; it does not pretend to send money or email.
+Shipmate helps freelancers and small teams manage receivables through a conversational Agent Chat Protocol (ACP) workflow. Users can record invoices, list receivables, identify overdue invoices, draft reminders and mark records paid.
 
-## Why it exists
-Freelancers lose time chasing payment and often forget which client needs a reminder. Shipmate turns a chat into a small, persistent receivables workflow.
-
-## Chat examples
+## Primary ASI:One workflow
 - "Track invoice INV-104 for Acme, 850 USD, due 2026-12-22"
 - "Show my invoices"
 - "Show overdue invoices"
 - "Draft a reminder for INV-104"
 - "Mark INV-104 paid"
 
-## Stack
-Python 3.11+, uAgents + Agent Chat Protocol, SQLite, pytest. The primary workflow is designed to run inside ASI:One, without a separate frontend.
+The agent performs real stateful work in SQLite. Reminder generation is draft-only. It never sends email, initiates payments or verifies a bank transfer.
 
-## Run locally
+## Stack
+Python 3.11+, uAgents, Agent Chat Protocol, SQLite and pytest.
+
+## Local run
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 python -m shipmate.agent
 ```
+Set AGENT_SEED_PHRASE to a private seed before public deployment. Never commit the seed. Set SHIPMATE_DB to a persistent disk path.
 
-Set `AGENT_SEED_PHRASE` to a private seed phrase before deploying. Never commit secrets. Set `SHIPMATE_DB` to a persistent disk path in production.
+## Deploy
+The Render blueprint uses Docker and a persistent disk mounted at /var/data. Configure AGENT_SEED_PHRASE as a secret in Render. Render supplies RENDER_EXTERNAL_URL; the agent advertises its HTTPS /submit endpoint from that value. Deploy, then use the Agentverse developer dashboard to register/publish the running agent under Innovation Lab. Verify the published manifest and make it discoverable in ASI:One.
 
-## Agentverse / ASI:One
-Deploy the running ACP-compatible uAgent behind a reachable public endpoint, then register it in Agentverse and complete its verification. Add keywords: invoices, freelancer finance, accounts receivable, payment reminders, small business. A live Agentverse listing and successful ASI:One conversation are external release gates and are not claimed by this repository alone.
+Agentverse registration, ASI:One discoverability and the in-chat demonstration are external account actions; repository code alone does not prove those steps are complete.
 
 ## Safety
-Shipmate is a bookkeeping assistant, not a bank, payment processor, accountant, or legal adviser. It only changes its own local invoice ledger. Review all reminder drafts before sending.
+Shipmate is a bookkeeping assistant, not a bank, payment processor, accountant or legal adviser. It changes only its own invoice ledger. Review reminder drafts before sending. It does not hold funds or access bank credentials.
 
-## Development
+## Tests
 ```bash
 pytest -q
 ```
