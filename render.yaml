@@ -1,0 +1,14 @@
+services:
+  - type: worker
+    name: shipmate-agent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: AGENT_SEED_PHRASE
+        sync: false
+      - key: SHIPMATE_DB
+        value: /var/data/shipmate.sqlite3
+    disk:
+      name: shipmate-data
+      mountPath: /var/data
+      sizeGB: 1
