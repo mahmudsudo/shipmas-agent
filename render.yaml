@@ -1,5 +1,5 @@
 services:
-  - type: worker
+  - type: web
     name: shipmate-agent
     runtime: docker
     dockerfilePath: ./Dockerfile
