@@ -3,7 +3,7 @@ from __future__ import annotations
 import os, re, sqlite3
 from datetime import datetime, timezone
 from uuid import uuid4
-from uagents import Agent, Context, Protocol
+from uagents import Agent, Context, Model, Protocol
 from uagents_core.contrib.protocols.chat import ChatAcknowledgement, ChatMessage, EndSessionContent, TextContent, chat_protocol_spec
 from shipmate import ledger
 
@@ -75,6 +75,16 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
 @chat.on_message(ChatAcknowledgement)
 async def on_ack(ctx: Context, sender: str, msg: ChatAcknowledgement):
     return
+
+class HealthResponse(Model):
+    status: str
+    agent_address: str
+
+
+@agent.on_rest_get("/health", HealthResponse)
+async def health(ctx: Context) -> HealthResponse:
+    return HealthResponse(status="ok", agent_address=ctx.agent.address)
+
 
 agent.include(chat, publish_manifest=True)
 
