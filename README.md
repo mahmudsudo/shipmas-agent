@@ -22,12 +22,15 @@ Python 3.11+, uAgents, Agent Chat Protocol, SQLite and pytest.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 export AGENT_SEED_PHRASE="replace-with-a-private-random-seed"
 export SHIPMATE_DB=./data/shipmate.sqlite3
 python -m shipmate.agent
 ```
 Set AGENT_SEED_PHRASE to a private seed before public deployment. Never commit the seed. Set SHIPMATE_DB to a persistent disk path.
+
+## Production dependencies
+The container installs only the runtime dependencies from `requirements.txt`; pytest is isolated in `requirements-dev.txt`.
 
 ## Deploy
 The Render blueprint uses Docker and a persistent disk mounted at /var/data. Configure AGENT_SEED_PHRASE as a secret in Render. Render supplies RENDER_EXTERNAL_URL; the agent advertises its HTTPS /submit endpoint from that value. Deploy, then use the Agentverse developer dashboard to register/publish the running agent under Innovation Lab. Verify the published manifest and make it discoverable in ASI:One.
