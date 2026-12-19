@@ -20,4 +20,4 @@ def test_duplicate_and_invalid_values(tmp_path, monkeypatch):
     with pytest.raises(Exception):
         ledger.add_invoice("AA", "Client", 10, "USD", "2026-12-20")
     with pytest.raises(ValueError):
-        ledger.add_invoice("B", "Client", -1, "USD", "2026-12-20")
+        ledger.add_invoice("BB", "Client", -1, "USD", "2026-12-20")
