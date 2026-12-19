@@ -37,3 +37,19 @@ def test_invoice_validation_and_duplicate_protection(tmp_path, monkeypatch):
     with pytest.raises(Exception):
         ledger.add_invoice("INV-1", "Other", 20, "USD", "2026-12-23")
     assert ledger.get_invoice("INV-1")["client"] == "Acme"
+
+@pytest.mark.parametrize("amount", [float("nan"), float("inf"), float("-inf"), 0.001])
+def test_reject_nonfinite_or_subcent_amount(tmp_path, monkeypatch, amount):
+    monkeypatch.setattr(ledger, "DB_PATH", str(tmp_path / "amount.sqlite3"))
+    with pytest.raises(ValueError):
+        ledger.add_invoice("BAD", "Acme", amount, "USD", "2026-12-22")
+
+
+def test_mark_paid_is_idempotent(tmp_path, monkeypatch):
+    monkeypatch.setattr(ledger, "DB_PATH", str(tmp_path / "paid.sqlite3"))
+    ledger.add_invoice("INV-1", "Acme", 10, "USD", "2026-12-22")
+    ledger.mark_paid("INV-1")
+    import sqlite3
+    with sqlite3.connect(ledger.DB_PATH) as conn:
+        conn.execute("UPDATE invoices SET paid_at = 'original' WHERE invoice_id = 'INV-1'")
+    assert ledger.mark_paid("INV-1")["paid_at"] == "original"
