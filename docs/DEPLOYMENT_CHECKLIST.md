@@ -5,7 +5,7 @@
 1. In Render, create a new Blueprint and connect https://github.com/mahmudsudo/shipmas-agent.
 2. Select the repository's render.yaml.
 3. Set AGENT_SEED_PHRASE as a private environment secret. Generate a fresh random value locally; never commit it or paste it into a public issue.
-4. Keep SHIPMATE_DB set to /var/data/shipmate.sqlite3. The blueprint mounts a persistent disk at /var/data.
+4. The free blueprint stores SQLite at /tmp/shipmate.sqlite3. This is suitable for a short demo but is not durable: free Render services have ephemeral filesystems and can lose local data on restart or spin-down. For a durable deployment, upgrade the service to a paid plan, attach a persistent disk at /var/data, and set SHIPMATE_DB=/var/data/shipmate.sqlite3.
 5. Deploy the service and copy its HTTPS URL.
 6. Confirm the service is running and that its public Agent endpoint is advertised as https://YOUR-SERVICE.onrender.com/submit.
 
