@@ -1,0 +1,36 @@
+# Shipmate deployment checklist
+
+## Render
+
+1. In Render, create a new Blueprint and connect https://github.com/mahmudsudo/shipmas-agent.
+2. Select the repository's render.yaml.
+3. Set AGENT_SEED_PHRASE as a private environment secret. Generate a fresh random value locally; never commit it or paste it into a public issue.
+4. Keep SHIPMATE_DB set to /var/data/shipmate.sqlite3. The blueprint mounts a persistent disk at /var/data.
+5. Deploy the service and copy its HTTPS URL.
+6. Confirm the service is running and that its public Agent endpoint is advertised as https://YOUR-SERVICE.onrender.com/submit.
+
+## Agentverse and ASI:One
+
+1. Open the Agentverse developer dashboard and register/publish the deployed uAgent.
+2. Ensure its published manifest advertises the Agent Chat Protocol.
+3. Set the agent category to Innovation Lab.
+4. Add discovery terms: invoice follow-up, freelancer finance, accounts receivable, overdue invoices, payment reminders, small business.
+5. Search for Shipmate in ASI:One and run the workflow below.
+
+## Acceptance test inside ASI:One
+
+- Track invoice INV-TEST-01 for Acme, 850 USD, due 2026-12-22.
+- Show my invoices.
+- Draft a reminder for INV-TEST-01.
+- Mark INV-TEST-01 paid.
+- Show overdue invoices.
+
+The agent should preserve the invoice record between separate messages and return a clear confirmation for each state change. It must not claim that a bank transfer or email was sent.
+
+## Submission evidence
+
+Capture a video showing the primary invoice workflow inside ASI:One, not merely a local terminal or separate frontend. Include the public GitHub repository and a concise explanation of the real-world job the agent performs.
+
+## External actions still required
+
+Render deployment, seed configuration, Agentverse publication, ASI:One discoverability and video capture require the owner's account/session. The code repository does not claim these actions have already happened.
