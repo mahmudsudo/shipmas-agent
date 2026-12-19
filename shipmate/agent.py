@@ -110,10 +110,15 @@ def handle_request(raw: str) -> str:
         return f"That operation could not be completed ({type(exc).__name__}). Please check the invoice details and try again."
 
 
+port = int(os.getenv("PORT", os.getenv("AGENT_PORT", "8000")))
+public_url = os.getenv("AGENT_PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL")
+agent_endpoint = f"{public_url.rstrip('/')}/submit" if public_url else f"http://127.0.0.1:{port}/submit"
+
 agent = Agent(
     name="shipmate-invoice-agent",
     seed=os.getenv("AGENT_SEED_PHRASE"),
-    port=int(os.getenv("AGENT_PORT", "8000")),
+    port=port,
+    endpoint=[agent_endpoint],
 )
 chat = Protocol(spec=chat_protocol_spec)
 
