@@ -2,13 +2,10 @@ services:
   - type: web
     name: shipmate-agent
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     envVars:
       - key: AGENT_SEED_PHRASE
         sync: false
       - key: SHIPMATE_DB
-        value: /var/data/shipmate.sqlite3
-    disk:
-      name: shipmate-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: /tmp/shipmate.sqlite3
