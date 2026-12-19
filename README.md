@@ -35,7 +35,7 @@ The container installs only the runtime dependencies from `requirements.txt`; py
 ## Deploy
 The included Render blueprint uses the free web-service tier for a low-cost hackathon demo. Its SQLite file is ephemeral and can reset when the service spins down or restarts. Keep a demo conversation active while testing. For durable commercial use, change to a paid web-service plan and attach a persistent disk, then set SHIPMATE_DB to a path under that disk. Configure AGENT_SEED_PHRASE as a secret in Render. Render supplies RENDER_EXTERNAL_URL; the agent advertises its HTTPS /submit endpoint from that value. Deploy, then use the Agentverse developer dashboard to register/publish the running agent under Innovation Lab. Verify the published manifest and make it discoverable in ASI:One.
 
-Agentverse registration, ASI:One discoverability and the in-chat demonstration are external account actions; repository code alone does not prove those steps are complete.
+After the agent starts, open its Inspector in Agentverse and enable Connect → Mailbox; ASI:One expects the chat protocol plus an active mailbox. Agentverse registration, mailbox activation, ASI:One discoverability and the in-chat demonstration are external account actions; repository code alone does not prove those steps are complete.
 
 ## Safety
 Shipmate is a bookkeeping assistant, not a bank, payment processor, accountant or legal adviser. It changes only its own invoice ledger. Review reminder drafts before sending. It does not hold funds or access bank credentials.
