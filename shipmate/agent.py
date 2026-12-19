@@ -70,7 +70,7 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
     incoming = msg.text()
     if incoming:
         ctx.logger.info("Received invoice workflow request")
-        await ctx.send(sender, text_message(handle_request(incoming)))
+        await ctx.send(sender, text_message(handle_request(incoming), end_session=True))
 
 @chat.on_message(ChatAcknowledgement)
 async def on_ack(ctx: Context, sender: str, msg: ChatAcknowledgement):
