@@ -15,3 +15,10 @@ def test_add_list_remind_and_paid(tmp_path, monkeypatch):
     assert "INV-9" in app.handle_request("Show my invoices")
     assert "Hi Acme" in app.handle_request("Draft a reminder for INV-9")
     assert "Marked INV-9 as paid" in app.handle_request("Mark INV-9 paid")
+
+
+def test_duplicate_invoice_id_has_actionable_message(tmp_path, monkeypatch):
+    monkeypatch.setattr(ledger, "DB_PATH", str(tmp_path / "duplicate.db"))
+    app.handle_request("Track invoice INV-22 for Acme, 100 USD, due 2026-12-24")
+    result = app.handle_request("Track invoice INV-22 for Beta, 200 USD, due 2026-12-25")
+    assert "already exists" in result
