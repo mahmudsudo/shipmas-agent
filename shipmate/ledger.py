@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import math
 import sqlite3
 from datetime import date
 from pathlib import Path
@@ -39,8 +40,8 @@ def add_invoice(invoice_id: str, client: str, amount: float,
                 currency: str, due_date: str) -> dict[str, Any]:
     if not invoice_id.strip() or not client.strip():
         raise ValueError("Invoice ID and client are required.")
-    if amount <= 0:
-        raise ValueError("Amount must be greater than zero.")
+    if not math.isfinite(amount) or round(amount, 2) <= 0:
+        raise ValueError("Amount must be finite and at least one cent after rounding.")
     date.fromisoformat(due_date)
     init_db()
     with _connect() as conn:
@@ -84,7 +85,7 @@ def mark_paid(invoice_id: str) -> dict[str, Any] | None:
     with _connect() as conn:
         conn.execute(
             """UPDATE invoices SET status='paid', paid_at=CURRENT_TIMESTAMP
-               WHERE invoice_id = ?""",
+               WHERE invoice_id = ? AND status = 'open'""",
             (invoice_id.strip().upper(),),
         )
     return get_invoice(invoice_id)
