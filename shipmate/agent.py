@@ -23,7 +23,7 @@ INVOICE_RE = re.compile(
     r"due\s+(?P<due>\d{4}-\d{2}-\d{2})",
     re.IGNORECASE,
 )
-ID_RE = re.compile(r"\b(?:invoice\s+)?([A-Za-z][A-Za-z0-9_-]{1,30})\b", re.I)
+ID_RE = re.compile(r"\b(?:for\s+|invoice\s+)([A-Za-z][A-Za-z0-9_-]{1,30})\b", re.I)
 
 
 def text_message(text: str, end_session: bool = False) -> ChatMessage:
@@ -74,7 +74,7 @@ def handle_request(raw: str) -> str:
 
         if "mark" in lower and "paid" in lower:
             ids = ID_RE.findall(message)
-            invoice_id = ids[0] if ids else ""
+            invoice_id = ids[-1] if ids else ""
             row = ledger.mark_paid(invoice_id) if invoice_id else None
             if not row:
                 return "I couldn't find that invoice. Give me its exact invoice ID, e.g. INV-104."
@@ -82,7 +82,7 @@ def handle_request(raw: str) -> str:
 
         if "draft" in lower and ("reminder" in lower or "follow" in lower):
             ids = ID_RE.findall(message)
-            invoice_id = ids[0] if ids else ""
+            invoice_id = ids[-1] if ids else ""
             row = ledger.get_invoice(invoice_id) if invoice_id else None
             if not row:
                 return "I couldn't find that invoice. Give me its exact invoice ID, e.g. INV-104."
