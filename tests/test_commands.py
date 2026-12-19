@@ -28,3 +28,10 @@ def test_response_marks_end_of_chat_turn():
     message = app.text_message("Saved.", end_session=True)
     assert message.content[0].text == "Saved."
     assert message.content[-1].type == "end-session"
+
+
+def test_health_endpoint_returns_agent_identity():
+    from types import SimpleNamespace
+    response = __import__("asyncio").run(app.health(SimpleNamespace(agent=SimpleNamespace(address="agent-test"))))
+    assert response.status == "ok"
+    assert response.agent_address == "agent-test"
