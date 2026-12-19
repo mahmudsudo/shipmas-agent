@@ -53,3 +53,11 @@ def test_mark_paid_is_idempotent(tmp_path, monkeypatch):
     with sqlite3.connect(ledger.DB_PATH) as conn:
         conn.execute("UPDATE invoices SET paid_at = 'original' WHERE invoice_id = 'INV-1'")
     assert ledger.mark_paid("INV-1")["paid_at"] == "original"
+
+
+def test_rejects_invalid_invoice_id_and_currency(tmp_path, monkeypatch):
+    monkeypatch.setattr(ledger, "DB_PATH", str(tmp_path / "codes.sqlite3"))
+    with pytest.raises(ValueError, match="Invoice ID"):
+        ledger.add_invoice("BAD ID", "Acme", 10, "USD", "2026-12-22")
+    with pytest.raises(ValueError, match="Currency"):
+        ledger.add_invoice("INV-2", "Acme", 10, "US", "2026-12-22")
