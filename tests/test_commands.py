@@ -1,13 +1,17 @@
 from shipmate import agent as app
+from shipmate import ledger
+
 
 def test_help_and_unknown():
-    assert "Commands:" in app.handle("help")
-    assert "couldn't parse" in app.handle("nonsense")
+    help_text = app.handle_request("help")
+    assert "Track invoice" in help_text
+    assert "Track invoice" in app.handle_request("nonsense")
+
 
 def test_add_list_remind_and_paid(tmp_path, monkeypatch):
-    from shipmate.store import InvoiceStore
-    app.store=InvoiceStore(str(tmp_path/"agent.db"))
-    assert "Added INV-9" in app.handle("add INV-9 | Acme | 125.50 | USD | 2026-12-24")
-    assert "INV-9" in app.handle("list")
-    assert "DRAFT ONLY" in app.handle("remind INV-9")
-    assert "marked paid" in app.handle("paid INV-9")
+    monkeypatch.setattr(ledger, "DB_PATH", str(tmp_path / "agent.db"))
+    added = app.handle_request("Track invoice INV-9 for Acme, 125.50 USD, due 2026-12-24")
+    assert "Recorded invoice INV-9" in added
+    assert "INV-9" in app.handle_request("Show my invoices")
+    assert "Hi Acme" in app.handle_request("Draft a reminder for INV-9")
+    assert "Marked INV-9 as paid" in app.handle_request("Mark INV-9 paid")
