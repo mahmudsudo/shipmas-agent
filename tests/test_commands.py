@@ -22,3 +22,9 @@ def test_duplicate_invoice_id_has_actionable_message(tmp_path, monkeypatch):
     app.handle_request("Track invoice INV-22 for Acme, 100 USD, due 2026-12-24")
     result = app.handle_request("Track invoice INV-22 for Beta, 200 USD, due 2026-12-25")
     assert "already exists" in result
+
+
+def test_response_marks_end_of_chat_turn():
+    message = app.text_message("Saved.", end_session=True)
+    assert message.content[0].text == "Saved."
+    assert message.content[-1].type == "end-session"
