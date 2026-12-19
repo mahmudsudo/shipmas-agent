@@ -11,6 +11,10 @@ Shipmate helps freelancers and small teams manage receivables through a conversa
 
 The agent performs real stateful work in SQLite. Reminder generation is draft-only. It never sends email, initiates payments or verifies a bank transfer.
 
+## Agent identity
+- Agent name: `shipmate-invoice-agent`
+- Agent address: populate from the running deployment logs after configuring the persistent seed; the address is deterministic for that seed.
+
 ## Stack
 Python 3.11+, uAgents, Agent Chat Protocol, SQLite and pytest.
 
