@@ -1,5 +1,7 @@
 from datetime import date
 
+import pytest
+
 from shipmate import ledger
 
 
@@ -15,13 +17,7 @@ def test_invoice_lifecycle_and_overdue(tmp_path, monkeypatch):
 def test_duplicate_and_invalid_values(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "DB_PATH", str(tmp_path / "ledger.db"))
     ledger.add_invoice("A", "Client", 10, "USD", "2026-12-20")
-    try:
+    with pytest.raises(Exception):
         ledger.add_invoice("A", "Client", 10, "USD", "2026-12-20")
-        assert False, "duplicate invoice should fail"
-    except Exception:
-        pass
-    try:
+    with pytest.raises(ValueError):
         ledger.add_invoice("B", "Client", -1, "USD", "2026-12-20")
-        assert False, "negative invoice should fail"
-    except ValueError:
-        pass
