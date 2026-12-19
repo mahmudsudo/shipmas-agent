@@ -38,8 +38,14 @@ def init_db() -> None:
 
 def add_invoice(invoice_id: str, client: str, amount: float,
                 currency: str, due_date: str) -> dict[str, Any]:
-    if not invoice_id.strip() or not client.strip():
+    invoice_id = invoice_id.strip().upper()
+    currency = currency.strip().upper()
+    if not invoice_id or not client.strip():
         raise ValueError("Invoice ID and client are required.")
+    if not re.fullmatch(r"[A-Z0-9_-]{2,32}", invoice_id):
+        raise ValueError("Invoice ID must be 2–32 letters, digits, hyphens or underscores.")
+    if not re.fullmatch(r"[A-Z]{3}", currency):
+        raise ValueError("Currency must be a three-letter code.")
     if not math.isfinite(amount) or round(amount, 2) <= 0:
         raise ValueError("Amount must be finite and at least one cent after rounding.")
     date.fromisoformat(due_date)
@@ -48,12 +54,12 @@ def add_invoice(invoice_id: str, client: str, amount: float,
         conn.execute(
             """INSERT INTO invoices(invoice_id, client, amount, currency, due_date)
                VALUES (?, ?, ?, ?, ?)""",
-            (invoice_id.strip().upper(), client.strip(), round(float(amount), 2),
-             currency.strip().upper(), due_date),
+            (invoice_id, client.strip(), round(float(amount), 2),
+             currency, due_date),
         )
         row = conn.execute(
             "SELECT * FROM invoices WHERE invoice_id = ?",
-            (invoice_id.strip().upper(),),
+            (invoice_id,),
         ).fetchone()
         return dict(row)
 
