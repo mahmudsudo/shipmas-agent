@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import os
+from contextlib import contextmanager
+from contextvars import ContextVar
+import hashlib
 import math
 import re
 import sqlite3
@@ -10,10 +13,23 @@ from pathlib import Path
 from typing import Any
 
 DB_PATH = os.getenv("SHIPMATE_DB", "./data/shipmate.sqlite3")
+_tenant: ContextVar[str | None] = ContextVar("shipmate_tenant", default=None)
+
+@contextmanager
+def sender_scope(sender: str):
+    if not sender:
+        raise ValueError("Sender is required.")
+    token = _tenant.set(hashlib.sha256(sender.encode("utf-8")).hexdigest())
+    try:
+        yield
+    finally:
+        _tenant.reset(token)
 
 
 def _connect() -> sqlite3.Connection:
     path = Path(DB_PATH)
+    if _tenant.get():
+        path = path.parent / (path.stem + "-" + _tenant.get() + path.suffix)
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
