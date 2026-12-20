@@ -10,3 +10,5 @@ services:
         sync: false
       - key: SHIPMATE_DB
         value: /tmp/shipmate.sqlite3
+      - key: AGENT_NETWORK
+        value: testnet
