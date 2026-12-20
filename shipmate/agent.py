@@ -91,6 +91,31 @@ class HealthResponse(Model):
     agent_address: str
 
 
+class ServiceInfoResponse(Model):
+    service: str
+    status: str
+    agent_address: str
+    health_endpoint: str
+    protocol: str
+    description: str
+
+
+@agent.on_rest_get("/", ServiceInfoResponse)
+async def service_info(ctx: Context) -> ServiceInfoResponse:
+    return ServiceInfoResponse(
+        service="Shipmate Invoice Follow-up Agent",
+        status="ok",
+        agent_address=ctx.agent.address,
+        health_endpoint="/health",
+        protocol="Agent Chat Protocol",
+        description=(
+            "Send an Agent Chat Protocol message to track invoices, list invoices, "
+            "view overdue invoices, draft payment reminders, or mark invoices paid "
+            "in the local ledger. No payments or emails are sent."
+        ),
+    )
+
+
 @agent.on_rest_get("/health", HealthResponse)
 async def health(ctx: Context) -> HealthResponse:
     return HealthResponse(status="ok", agent_address=ctx.agent.address)
