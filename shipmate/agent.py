@@ -100,7 +100,7 @@ class ServiceInfoResponse(Model):
     description: str
 
 
-@agent.on_rest_get("/", ServiceInfoResponse)
+@agent.on_rest_get("/", ServiceInfoResponse, allowed_networks=["0.0.0.0/0", "::/0"])
 async def service_info(ctx: Context) -> ServiceInfoResponse:
     return ServiceInfoResponse(
         service="Shipmate Invoice Follow-up Agent",
@@ -116,7 +116,7 @@ async def service_info(ctx: Context) -> ServiceInfoResponse:
     )
 
 
-@agent.on_rest_get("/health", HealthResponse)
+@agent.on_rest_get("/health", HealthResponse, allowed_networks=["0.0.0.0/0", "::/0"])
 async def health(ctx: Context) -> HealthResponse:
     return HealthResponse(status="ok", agent_address=ctx.agent.address)
 
