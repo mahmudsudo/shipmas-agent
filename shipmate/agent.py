@@ -121,6 +121,11 @@ async def health(ctx: Context) -> HealthResponse:
     return HealthResponse(status="ok", agent_address=ctx.agent.address)
 
 
+@agent.on_event("startup")
+async def log_public_wallet(ctx: Context):
+    ctx.logger.info("Shipmate Fetch wallet: %s", agent.wallet.address())
+
+
 agent.include(chat, publish_manifest=True)
 
 if __name__ == "__main__":
